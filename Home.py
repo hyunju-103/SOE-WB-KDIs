@@ -6,7 +6,7 @@ SOE Fiscal Risk Tool — main entry point.
 Shows the interactive tool full-window, exactly as the HTML version looks:
 Home, How it works, KPI Dashboard, Distress Indicator, Expected Fiscal Cost,
 Early Warning and Shock Scenarios (Report removed 2026-10-30; Government Support
-and Technical notes are built but kept off the tab bar), with the WB-KDIs
+and Technical notes are built but kept off the tab bar), with the WB
 training data loaded (8 invented SOEs, 2015-2024; the Excel data and the Word
 training workbook are downloadable from the start screen) and an upload box for
 your own CSV/Excel file.

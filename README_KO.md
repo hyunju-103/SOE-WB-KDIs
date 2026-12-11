@@ -1,9 +1,9 @@
-# WB-KDIs Training : SOE Fiscal Risk — 2026-10-30 회의 반영본 (베타)
+# WB Training: SOE Fiscal Risk — 2026-10-30 회의 반영본 (베타)
 
 자세한 내용은 `docs/CHANGES-2026-10-30-meeting.md`. 모델 공식·기본값은 바꾸지 않았고 `tests/` 검사가 모두 통과합니다. 사이트 주소는 그대로입니다.
 
 - **상단 제목**: "SOE FISCAL RISK TOOL"을 밝은 하늘색으로.
-- **Home**: "About this tool..." → "About this tool". 연습 파일 줄에서 **Excel 데이터(.xlsx)**와 **워크북(Word)**을 받습니다(CSV 버튼 대신). Word 파일은 `training_material/WB_KDIS_SOE_Training_Workbook.docx`.
+- **Home**: "About this tool..." → "About this tool". 연습 파일 줄에서 **Excel 데이터(.xlsx)**와 **워크북(Word)**을 받습니다(CSV 버튼 대신). Word 파일은 `training_material/WB_SOE_Training_Workbook.docx`.
 - **KPI Dashboard**: Fiscal dependency에서 Effective tax rate 제거(알림 개수 기준 15개), "Reported vs tariff-compensation-adjusted EBIT margin" 그래프 숨김.
 - **Distress Indicator**: 상단 지표가 아래에서 고른 SOE 기준으로 바뀜 — 부실 여부, 부실 점수(기간 중앙값 포함), 그림자 신용등급, 부도확률(PD). Portfolio view에서는 같은 4개를 포트폴리오 기준으로.
 - **Expected Fiscal Cost**: EFC results 표를 그래프 바로 아래로 올리고 Z-EM·Rating·EAD basis·LGD·EFC(FCFA) 열 제거. LGD calibration reference는 맨 아래 접기. EAD의 Guaranteed debt 선택 제거.
@@ -13,13 +13,13 @@
 
 ---
 
-# WB-KDIs Training : SOE Fiscal Risk — 2026-10-28 교육용 수정본
+# WB Training: SOE Fiscal Risk — 2026-10-28 교육용 수정본
 
-자세한 내용은 `docs/CHANGES-2026-10-28-WB-KDIs-training.md`에 있습니다. 모델 공식·기본값은 바꾸지 않았고, `tests/`의 검사(신규 `check_training_data.py` 포함)가 모두 통과합니다.
+자세한 내용은 `docs/CHANGES-2026-10-28-training.md`에 있습니다. 모델 공식·기본값은 바꾸지 않았고, `tests/`의 검사(신규 `check_training_data.py` 포함)가 모두 통과합니다.
 
-- **제목 변경**: 브라우저 탭, 화면 상단, Streamlit 페이지 제목이 모두 **WB-KDIs Training : SOE Fiscal Risk**입니다(`config.REPORT_TITLE`).
+- **제목 변경**: 브라우저 탭, 화면 상단, Streamlit 페이지 제목이 모두 **WB Training: SOE Fiscal Risk**입니다(`config.REPORT_TITLE`).
 - **교육용 데이터셋(8개 SOE × 2015–2024, 10개년)**: `training_data.py`가 만듭니다. 표준 스키마의 모든 열(Country 제외)을 채웠습니다. 현금·매출채권·단기/장기 차입·외화/정부보증 부채, 매출원가·기타영업비용(Cost recovery), 연료비·인건비, 현금흐름, 정부지원(요금보전·운영보조·투자보조·자본투입·재대출·보증·세제지원), 정부 미지급금, VAT 환급채권, 노출 비율 5개, 출처 열 5개. 자본·EBITDA·EBIT가 모든 연도에서 양수라 KPI가 n/a로 빠지는 칸이 없고, 모든 SOE에 요금보전액이 있어 지원금 그래프가 어느 SOE를 골라도 그려집니다. 최신연도 기준 부실 3·회색 3·안전 2개이며, SOE A·C는 2020년에 회색 → 부실로, SOE F는 안전 → 회색으로 이동합니다. 모든 숫자는 교육용으로 만든 가상 데이터입니다.
-- **첫 화면에서 예시 데이터 다운로드**: Home › Load data의 업로드 상자 바로 아래 **Practice file: WB-KDIs training data** 줄에서 **⬇ Excel (.xlsx)**, **⬇ CSV**를 받을 수 있습니다. 받은 파일을 같은 화면에 그대로 업로드하면 내장 데이터와 똑같은 화면이 나옵니다(브라우저에서 탭별로 비교해 확인). Excel에는 Readme·Data·Grants_detail·Source_lines·Validation·Definitions 시트가 있어 Technical notes의 근거 패널까지 채워지고, CSV는 Data 시트만 담습니다. 같은 파일이 `sample_data/` 폴더에도 있습니다.
+- **첫 화면에서 예시 데이터 다운로드**: Home › Load data의 업로드 상자 바로 아래 **Practice file: SOE training data** 줄에서 **⬇ Excel (.xlsx)**, **⬇ CSV**를 받을 수 있습니다. 받은 파일을 같은 화면에 그대로 업로드하면 내장 데이터와 똑같은 화면이 나옵니다(브라우저에서 탭별로 비교해 확인). Excel에는 Readme·Data·Grants_detail·Source_lines·Validation·Definitions 시트가 있어 Technical notes의 근거 패널까지 채워지고, CSV는 Data 시트만 담습니다. 같은 파일이 `sample_data/` 폴더에도 있습니다.
 - 화면은 이 교육용 데이터로 열리며, Example·Demo portfolio·Long panel도 그대로 고를 수 있습니다.
 
 ---

@@ -125,7 +125,7 @@ def main():
         print("Node.js not found — skipping the engine parity check.")
         return 0
     if os.environ.get("SOE_PARITY_DATA") == "training":
-        # SOE_PARITY_DATA=training python tests/check_engine_parity.py: the WB-KDIs training data (every column filled)
+        # SOE_PARITY_DATA=training python tests/check_engine_parity.py: the SOE training data (every column filled)
         import training_data
         raw = training_data.training_portfolio()
     else:

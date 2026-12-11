@@ -1,5 +1,5 @@
 """
-WB-KDIs training dataset: 8 invented SOEs x 10 fiscal years (2015-2024).
+SOE training dataset: 8 invented SOEs x 10 fiscal years (2015-2024).
 
 Built so that every chart and panel of the tool has data to draw:
 
@@ -46,8 +46,8 @@ import schema
 
 TRAINING_LABEL = "Training data: invented SOEs"
 TRAINING_SHORT = "8 SOEs · 7 sectors · 2015–2024"
-CSV_NAME = "WB-KDIs_SOE_training_data_2015-2024.csv"
-XLSX_NAME = "WB-KDIs_SOE_training_data_2015-2024.xlsx"
+CSV_NAME = "WB_SOE_training_data_2015-2024.csv"
+XLSX_NAME = "WB_SOE_training_data_2015-2024.xlsx"
 YEARS = list(range(2015, 2025))
 N = len(YEARS)
 BN = 1e9
@@ -401,7 +401,7 @@ def training_extras(df: pd.DataFrame | None = None) -> dict:
 
 
 README_LINES = [
-    "WB-KDIs Training : SOE Fiscal Risk — training dataset",
+    "WB Training: SOE Fiscal Risk — training dataset",
     "8 invented state-owned enterprises (SOE A to SOE H) in 7 sectors, fiscal years 2015–2024, amounts in FCFA (absolute units).",
     "All figures are invented for training. They are not the accounts of any real enterprise.",
     "",

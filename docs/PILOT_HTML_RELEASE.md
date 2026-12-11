@@ -32,7 +32,7 @@ Release command (run from the repository root):
 python report.py --training --allow-download --out SOE-Fiscal-Risk-Final.html
 ```
 
-(Since 2026-10-28 the release opens on the WB-KDIs training data, `--training`; before that it was `--demo`.)
+(Since 2026-10-28 the release opens on the SOE training data, `--training`; before that it was `--demo`.)
 
 `tests/check_snapshot_sync.py` rebuilds the page in memory with these settings and fails if
 it differs from the tracked file (only `meta.generated`, the build date, is ignored).

@@ -788,7 +788,7 @@ DYNAMIC_CAP_TIER = "Moderate"  # likelihood tier ceiling once triggered
 # with every number from this file; the settings here only decide what it shows. Trigger rules and the EFC/GDP status bands are
 # illustrative, like the KPI cutoffs — recalibrate before official use.
 # ---------------------------------------------------------------------------
-REPORT_TITLE = "WB-KDIs Training : SOE Fiscal Risk"
+REPORT_TITLE = "WB Training: SOE Fiscal Risk"
 
 # KPIs shown in the scorecard's default "Headline" view (one or two per category).
 REPORT_HEADLINE_KPIS = [

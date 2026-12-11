@@ -933,7 +933,7 @@
     });
     return [shown, extra, " ", btn];
   }
-  /** download the training material: the WB-KDIs training data (Excel, with its supplementary sheets; uploading it
+  /** download the training material: the SOE training data (Excel, with its supplementary sheets; uploading it
    *  back through "Load data" reproduces what the page shows for the built-in training data) and the training
    *  workbook (Word) that participants fill in while they use the tool (meeting 2026-10-30: Excel + Word, no CSV) */
   function trainingDownloads(where) {
@@ -948,7 +948,7 @@
     }
     return el("div", { class: "lp-sample", role: "group", "aria-label": "Download the training files" },
       el("div", { class: "lp-sample-txt" },
-        el("b", {}, "Practice files: WB-KDIs training"),
+        el("b", {}, "Practice files: SOE training"),
         el("span", {}, "The data (8 invented SOEs in 7 sectors, 2015–2024) to load here, and the workbook to fill in as you go through the tabs.")),
       el("div", { class: "lp-sample-btns" }, xlsxBtn, docxBtn));
   }
@@ -1012,7 +1012,7 @@
           el("span", { class: "lp-data-val" }, el("b", {}, S.label || "Loaded data"), el("span", { class: "muted" }, `${pl(S.names.length, "SOE")}, ${S.rows.length} SOE-year rows, ${yrs}`))),
         el("div", { class: "lp-data-row" }, el("span", { class: "lp-data-lbl" }, "Or try built-in data"),
           el("span", { class: "lp-data-val" }, DATASETS.report && !copyOf ? ds("report", "Report data", DATASETS.report.label) : null,
-            ds("training", "Training data", "WB-KDIs training data: 8 SOEs in 7 sectors, 2015–2024, every column filled"), ds("sample", "Example", "SOE A and B, 2020–2024"), ds("demo", "Demo portfolio", "8 SOEs in 7 sectors, 2020–2024"), ds("long", "Long panel", "30 SOEs, 20 years"))),
+            ds("training", "Training data", "SOE training data: 8 SOEs in 7 sectors, 2015–2024, every column filled"), ds("sample", "Example", "SOE A and B, 2020–2024"), ds("demo", "Demo portfolio", "8 SOEs in 7 sectors, 2020–2024"), ds("long", "Long panel", "30 SOEs, 20 years"))),
         el("div", { class: "lp-data-row" }, el("span", { class: "lp-data-lbl" }, "Standard template"),
           el("span", { class: "lp-data-val" }, fileBtn("Template (CSV)", "soe_tool_template.csv", templateCSV), fileBtn("Dictionary (CSV)", "soe_variable_dictionary.csv", dictionaryCSV))));
 

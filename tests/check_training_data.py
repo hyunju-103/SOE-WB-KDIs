@@ -1,4 +1,4 @@
-"""WB-KDIs training data: 8 SOEs x 2015-2024, every schema column filled, accounting identities exact,
+"""SOE training data: 8 SOEs x 2015-2024, every schema column filled, accounting identities exact,
 no KPI suppressed or missing, all three Z''-EM zones present, and the CSV/Excel files in sample_data/
 (also offered for download on the start screen) read back through the normal upload path unchanged."""
 import pathlib

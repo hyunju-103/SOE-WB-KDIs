@@ -57,7 +57,7 @@ import training_data
 
 TEMPLATE_DIR = Path(__file__).resolve().parent / "templates"
 # the training workbook participants download from the start screen, next to the Excel practice data
-WORKBOOK_DOCX = Path(__file__).resolve().parent / "training_material" / "WB_KDIS_SOE_Training_Workbook.docx"
+WORKBOOK_DOCX = Path(__file__).resolve().parent / "training_material" / "WB_SOE_Training_Workbook.docx"
 
 # --------------------------------------------------------------------------
 # payloads for the interactive app (config numbers + raw statement rows)
@@ -151,7 +151,7 @@ def _pack_frame(df: pd.DataFrame) -> dict:
 
 
 def training_payload() -> tuple:
-    """The WB-KDIs training dataset for the page: (dataset entry, downloads).
+    """The SOE training dataset for the page: (dataset entry, downloads).
     The dataset carries its supplementary sheets (Grants_detail, Source_lines,
     Validation, Definitions) so the page shows the same panels as after an
     upload of the Excel file; the downloads are the exact Excel file written
@@ -200,7 +200,7 @@ def build_app_data(
     training_entry, downloads = training_payload()
     datasets = {
         "report": dict(_pack(rows), label=data_label or "Report data", example=bool(is_example)),
-        # WB-KDIs training data: 8 invented SOEs x 2015-2024 with every optional column, so every chart draws
+        # SOE training data: 8 invented SOEs x 2015-2024 with every optional column, so every chart draws
         "training": training_entry,
         "sample": dict(_pack(rows_payload(data_loader.sample_dataset())), label="Built-in sample: SOE A (Energy), SOE B (Transport)", example=True),
         "demo": dict(_pack(rows_payload(data_loader.demo_portfolio())), label="Illustrative demo portfolio: 8 invented SOEs", example=True),
@@ -264,7 +264,7 @@ def _main():
     src.add_argument("--input", help="CSV or Excel file in the tool's upload format")
     src.add_argument("--sample", action="store_true", help="use the built-in 2-SOE sample")
     src.add_argument("--demo", action="store_true", help="use the illustrative 8-SOE demo portfolio (2020-2024)")
-    src.add_argument("--training", action="store_true", help="use the WB-KDIs training data: 8 SOEs, 2015-2024, every column (release build)")
+    src.add_argument("--training", action="store_true", help="use the SOE training data: 8 SOEs, 2015-2024, every column (release build)")
     ap.add_argument("--lgd", type=float, default=config.LGD_SLIDER_DEFAULT, help="LGD in percent (default 70)")
     ap.add_argument("--gdp", type=float, default=None, help="base-year nominal GDP, same currency and units as the data")
     ap.add_argument("--growth", type=float, default=config.DEFAULT_GDP_GROWTH, help="nominal GDP growth, decimal (default 0.03)")

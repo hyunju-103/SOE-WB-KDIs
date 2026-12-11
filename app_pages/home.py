@@ -112,7 +112,7 @@ with col_load:
                 _load_builtin(key)
                 st.rerun()
             st.caption(sub)
-    st.markdown('<div class="sfp-hint" style="margin:6px 0 4px"><b>Practice file: WB-KDIs training data</b> · '
+    st.markdown('<div class="sfp-hint" style="margin:6px 0 4px"><b>Practice file: SOE training data</b> · '
                 '8 invented SOEs, 2015–2024, every column filled. Download it, then upload it above.</div>', unsafe_allow_html=True)
     d1, d2 = st.columns(2)
     with d1:

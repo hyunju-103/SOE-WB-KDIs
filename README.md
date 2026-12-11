@@ -145,7 +145,7 @@ python tests/check_waterfall_v2.py      # country orders, shortfall rules, adopt
 From a shell:
 
 ```bash
-python report.py --training --allow-download --out SOE-Fiscal-Risk-Final.html   # release build: WB-KDIs training data
+python report.py --training --allow-download --out SOE-Fiscal-Risk-Final.html   # release build: SOE training data
 python training_data.py                                    # rewrite sample_data/ (training data as CSV and Excel)
 python report.py --demo --out soe_tool.html                 # 8-SOE demo portfolio (2020-2024)
 python report.py --sample --out soe_tool.html               # built-in 2-SOE sample
