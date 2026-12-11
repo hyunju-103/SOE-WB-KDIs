@@ -103,9 +103,9 @@ button { font: inherit; }
 /* pages */
 .page { padding-top: 22px; }
 .page-head { margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
-.page-head > div:first-child { min-width: 0; max-width: 820px; }
+.page-head > div:first-child { min-width: 0; flex: 1 1 420px; max-width: none; }
 .page-head h2 { font-size: 22px; font-weight: 700; letter-spacing: -.01em; margin-top: 3px; }
-.page-head p { margin: 4px 0 0; color: var(--ink-2); }
+.page-head p { margin: 4px 0 0; color: var(--ink-2); max-width: none; text-align: justify; text-justify: inter-word; }
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .s12 { grid-column: span 12; } .s8 { grid-column: span 8; } .s7 { grid-column: span 7; } .s6 { grid-column: span 6; } .s5 { grid-column: span 5; } .s4 { grid-column: span 4; } .s3 { grid-column: span 3; }
 .stack { display: grid; gap: 16px; min-width: 0; }
