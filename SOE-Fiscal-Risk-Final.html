@@ -102,8 +102,12 @@ button { font: inherit; }
 
 /* pages */
 .page { padding-top: 22px; }
-.page-head { margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
-.page-head > div:first-child { min-width: 0; flex: 1 1 420px; max-width: none; }
+.page-head { margin-bottom: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.page-head > div:first-child { min-width: 0; width: 100%; max-width: none; }
+.page-head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; min-width: 0; }
+.page-head-actions:empty { display: none; }
+.page-head-actions > .hw-guide { margin-top: 0; }
+.page-head-actions > .btn { margin-left: auto; max-width: 100%; white-space: normal; }
 .page-head h2 { font-size: 22px; font-weight: 700; letter-spacing: -.01em; margin-top: 3px; }
 .page-head p { margin: 4px 0 0; color: var(--ink-2); max-width: none; text-align: justify; text-justify: inter-word; }
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; align-items: start; }
@@ -908,7 +912,7 @@ body[data-tab="how"] { background: #f3f6f8; }
 .hw-hero { padding: 48px 0 28px; }
 .hw-kicker { font-family: var(--hw-disp); font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--hw-line); margin: 0 0 10px; animation: hwFade .6s ease both; }
 .hw-hero h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); font-weight: 800; line-height: 1.08; letter-spacing: -.01em; max-width: 22ch; animation: hwFade .7s ease .05s both; }
-.hw-lede { font-size: 1.25rem; line-height: 1.55; color: var(--hw-ink2); max-width: 42rem; margin: 20px 0 28px; animation: hwFade .7s ease .15s both; }
+.hw-lede { font-size: 1.25rem; line-height: 1.55; color: var(--hw-ink2); max-width: none; width: 100%; text-align: justify; text-justify: inter-word; margin: 20px 0 28px; animation: hwFade .7s ease .15s both; }
 .hw-actions { display: flex; flex-wrap: wrap; gap: 12px; animation: hwFade .7s ease .25s both; }
 .hw-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 6px; border: 2px solid var(--hw-line); font-family: var(--hw-disp); font-weight: 700; font-size: 1.0625rem; text-decoration: none; color: var(--hw-line); background: transparent; cursor: pointer; }
 .hw-btn:hover { background: var(--hw-line-soft); }
@@ -1050,7 +1054,7 @@ body[data-tab="how"] { background: #f3f6f8; }
 /* plain sections: tool map, recap, glossary */
 .hw-plain { margin-top: 100px; scroll-margin-top: 120px; }
 .hw-plain .hw-ch-h { margin-top: 0; }
-.hw-intro { max-width: 46rem; margin: 0 0 18px; color: var(--hw-ink2); }
+.hw-intro { max-width: none; width: 100%; text-align: justify; text-justify: inter-word; margin: 0 0 18px; color: var(--hw-ink2); }
 .hw-badge { display: inline-block; font-family: var(--hw-disp); font-weight: 700; font-size: 12px; border-radius: 4px; padding: 1px 7px; border: 1.5px solid; white-space: nowrap; }
 .hw-badge.set { color: var(--hw-line); border-color: var(--hw-line); background: var(--hw-line-soft); }
 .hw-badge.def { color: var(--hw-health); border-color: var(--hw-health); background: var(--hw-health-soft); }
@@ -1189,7 +1193,7 @@ body[data-tab="how"] { background: #f3f6f8; }
 @media (prefers-reduced-motion: reduce) { .lp-search, .lp-drop { transition: none; } .lp-drop.flash { animation: none; } }
 
 /* Start screen, two columns: load data on the left, what the tool finds on the right */
-.lp { max-width: 1180px; }
+.lp { max-width: none; }
 .lp-split { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 0 28px; align-items: start; }
 .lp-split > .lp-sec { margin-top: 30px; min-width: 0; }
 .lp-split .lp-h { margin-bottom: 10px; }
@@ -1253,7 +1257,7 @@ body[data-tab="how"] { background: #f3f6f8; }
 
 /* start screen: the tool's purpose, method and limits under the headline, in a reading-width column */
 .lp-intro { max-width: 74ch; margin: 18px auto 0; }
-.lp-intro p { margin: 0 0 12px; font-size: 15px; line-height: 1.65; color: var(--ink-2); }
+.lp-intro p { margin: 0 0 12px; font-size: 15px; line-height: 1.65; color: var(--ink-2); text-align: justify; text-justify: inter-word; }
 .lp-intro p:last-child { margin-bottom: 0; }
 /* "More" / "Less" reads as part of the text: light grey, the paragraph's own size, no button look */
 .lp-more { font: inherit; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; white-space: nowrap; }
@@ -2617,7 +2621,7 @@ body[data-tab="how"] { background: #f3f6f8; }
     return { root, body, head };
   }
   function pageHead(eyebrow, title, text, tools) {
-    return el("div", { class: "page-head" }, el("div", {}, el("div", { class: "eyebrow" }, eyebrow), el("h2", {}, title), el("p", {}, text)), tools || null);
+    return el("div", { class: "page-head" }, el("div", {}, el("div", { class: "eyebrow" }, eyebrow), el("h2", {}, title), el("p", {}, text)), el("div", { class: "page-head-actions" }, tools || null));
   }
   function tile(label, status, statusLabel, value, small, sub) {
     // the box takes a light, see-through wash of its status colour (neutral blue when it has no status)
@@ -3056,8 +3060,8 @@ body[data-tab="how"] { background: #f3f6f8; }
     pages[id].render();
     // every tab links to the part of the How it works guide that explains it
     if (HW_GUIDE[id]) {
-      const ph = root.querySelector(".page-head > div:first-child");
-      if (ph && !ph.querySelector(".hw-guide")) ph.appendChild(el("a", { class: "hw-guide", href: "#view-how", onclick: (e) => { e.preventDefault(); goHow(HW_GUIDE[id]); } }, "New to this tab? How to read it →"));
+      const ph = root.querySelector(".page-head-actions");
+      if (ph && !ph.querySelector(".hw-guide")) ph.prepend(el("a", { class: "hw-guide", href: "#view-how", onclick: (e) => { e.preventDefault(); goHow(HW_GUIDE[id]); } }, "New to this tab? How to read it →"));
     }
     // "#view-<tab>" deep-links a tab; the token matches no element id, so the browser never jumps the page to it
     try { history.replaceState(null, "", "#view-" + id); } catch (e) { /* hash is optional */ }

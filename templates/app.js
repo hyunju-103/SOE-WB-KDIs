@@ -233,7 +233,7 @@
     return { root, body, head };
   }
   function pageHead(eyebrow, title, text, tools) {
-    return el("div", { class: "page-head" }, el("div", {}, el("div", { class: "eyebrow" }, eyebrow), el("h2", {}, title), el("p", {}, text)), tools || null);
+    return el("div", { class: "page-head" }, el("div", {}, el("div", { class: "eyebrow" }, eyebrow), el("h2", {}, title), el("p", {}, text)), el("div", { class: "page-head-actions" }, tools || null));
   }
   function tile(label, status, statusLabel, value, small, sub) {
     // the box takes a light, see-through wash of its status colour (neutral blue when it has no status)
@@ -672,8 +672,8 @@
     pages[id].render();
     // every tab links to the part of the How it works guide that explains it
     if (HW_GUIDE[id]) {
-      const ph = root.querySelector(".page-head > div:first-child");
-      if (ph && !ph.querySelector(".hw-guide")) ph.appendChild(el("a", { class: "hw-guide", href: "#view-how", onclick: (e) => { e.preventDefault(); goHow(HW_GUIDE[id]); } }, "New to this tab? How to read it →"));
+      const ph = root.querySelector(".page-head-actions");
+      if (ph && !ph.querySelector(".hw-guide")) ph.prepend(el("a", { class: "hw-guide", href: "#view-how", onclick: (e) => { e.preventDefault(); goHow(HW_GUIDE[id]); } }, "New to this tab? How to read it →"));
     }
     // "#view-<tab>" deep-links a tab; the token matches no element id, so the browser never jumps the page to it
     try { history.replaceState(null, "", "#view-" + id); } catch (e) { /* hash is optional */ }
